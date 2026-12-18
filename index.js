@@ -9,10 +9,7 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
 // Connect to Supabase
-const supabase = createClient(
-  process.env.SUPABASE_URL || "http://localhost",
-  process.env.SUPABASE_KEY || "missing",
-);
+const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY);
 
 // 1. GET /api/trades reads every logged bot trade from the database
 app.get("/api/trades", async (req, res) => {
@@ -87,21 +84,18 @@ app.get("/api/market", async (req, res) => {
     const ticker = await tickerResponse.json();
     const candles = await candleResponse.json();
 
-    // Coinbase sends [time, low, high, open, close, volume], newest first
-    const cleaned = candles
-      .slice(0, 48)
-      .reverse()
-      .map((c) => {
-        return {
-          time: c[0] * 1000,
-          low: c[1],
-          high: c[2],
-          open: c[3],
-          close: c[4],
-          volume: c[5],
-        };
-      });
-
+// Coinbase sends [time, low, high, open, close, volume], newest first
+const cleaned = candles
+  .slice(0, 48)
+  .reverse()
+  .map((c) => {
+    return {
+      time: c[0] * 1000,
+      open: c[3],
+      close: c[4],
+    };
+  });
+    
     res.json({ price: Number(ticker.price), candles: cleaned });
   } catch (err) {
     res.status(502).json({ error: "Could not reach Coinbase" });
