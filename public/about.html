@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About | Trade Monitor</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">Trade Monitor</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="monitor.html">Monitor</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1>About this project</h1>
+
+      <h2>The problem</h2>
+      <p class="lead">
+        A finance technology company trains AI models to day trade. Some of the
+        models have been losing money, and the company only has profit and loss
+        numbers. They cannot tell why. Machine learning engineers and
+        quantitative analysts need to see the behavior behind each trade, such
+        as how fast the bot jumps back in after a loss.
+      </p>
+
+      <h2>What to expect</h2>
+      <p class="lead">
+        The Monitor page lets you run a simulated bot trade. The bot picks a
+        real hourly Bitcoin price move from Coinbase, takes a trade, and saves
+        it. The dashboard then shows win rate, charts, recent trades, and a
+        warning when the bot re-enters a trade within 10 minutes of a loss.
+      </p>
+
+      <h2>Why these tools</h2>
+      <ul class="lead">
+        <li>
+          Coinbase market data gives real prices with no account or key, so the
+          bot trades against real moves.
+        </li>
+        <li>
+          Supabase stores every trade so the history is still there after a
+          refresh.
+        </li>
+        <li>
+          Node and Express sit in the middle so the browser never talks to
+          outside services directly.
+        </li>
+        <li>
+          Chart.js and Swiper turn the data into charts and a trade carousel
+          that non technical readers can follow.
+        </li>
+      </ul>
+
+      <h2>How to use the Monitor</h2>
+      <ol class="steps lead">
+        <li>Open the Monitor page and click Run Bot Trade a few times.</li>
+        <li>Watch the win rate and the charts update.</li>
+        <li>
+          If a behavioral flag appears, check the Recent Trades carousel to find
+          the trades that caused it.
+        </li>
+      </ol>
+    </main>
+
+    <footer>Trade Monitor, INST377 final project</footer>
+  </body>
+</html>

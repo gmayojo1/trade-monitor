@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitor | Trade Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">Trade Monitor</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="monitor.html" class="active">Monitor</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Bot Monitor</h1>
+    <p class="lead">Run a simulated bot trade against a real hourly BTC USD price move, then review what it did.</p>
+
+    <button class="btn" id="run-btn" onclick="runBotTrade()">Run Bot Trade</button>
+    <span id="status"></span>
+
+    <div class="grid">
+      <div class="card">
+        <div class="label">Trades</div>
+        <div class="value" id="stat-trades">0</div>
+      </div>
+      <div class="card">
+        <div class="label">Win rate</div>
+        <div class="value" id="stat-win">0%</div>
+      </div>
+      <div class="card">
+        <div class="label">Average result</div>
+        <div class="value" id="stat-avg">0%</div>
+      </div>
+      <div class="card">
+        <div class="label">Re-entries after a loss</div>
+        <div class="value" id="stat-reentry">0</div>
+      </div>
+    </div>
+
+    <div id="flag-box"></div>
+
+    <div class="charts">
+      <div class="card">
+        <div class="label">BTC USD, last 48 hours (Coinbase)</div>
+        <div class="chart-box"><canvas id="price-chart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="label">Wins and losses</div>
+        <div class="chart-box"><canvas id="result-chart"></canvas></div>
+      </div>
+    </div>
+
+    <h2>Recent trades</h2>
+    <div class="swiper">
+      <div class="swiper-wrapper" id="slides"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-pagination"></div>
+    </div>
+
+    <h2>Trade log</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Side</th>
+            <th>Entry</th>
+            <th>Exit</th>
+            <th>Result</th>
+            <th>Flag</th>
+          </tr>
+        </thead>
+        <tbody id="log"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>Trade Monitor, INST377 final project</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="monitor.js"></script>
+</body>
+</html>

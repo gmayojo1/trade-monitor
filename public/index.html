@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trade Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">Trade Monitor</div>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="monitor.html">Monitor</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>See what the trading bot does when it loses.</h1>
+    <p class="lead">
+      Profit and loss only tells you what happened. Trade Monitor logs every trade a simulated AI
+      day trading bot makes and flags patterns like jumping back in right after a loss.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="label">Live BTC USD price</div>
+        <div class="value" id="price">Loading...</div>
+      </div>
+      <div class="card">
+        <div class="label">Trades logged</div>
+        <div class="value" id="trade-count">Loading...</div>
+      </div>
+      <div class="card">
+        <div class="label">Win rate</div>
+        <div class="value" id="win-rate">Loading...</div>
+      </div>
+    </div>
+
+    <div id="flag-box"></div>
+
+    <a href="monitor.html" class="btn">Open the Monitor</a>
+  </main>
+
+  <footer>Trade Monitor, INST377 final project</footer>
+
+  <script src="home.js"></script>
+</body>
+</html>
