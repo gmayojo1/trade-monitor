@@ -207,10 +207,7 @@ function drawPriceChart() {
     );
     prices.push(candles[i].close);
   }
-
-  if (priceChart) {
-    priceChart.destroy();
-  }
+  
   priceChart = new Chart(document.getElementById("price-chart"), {
     type: "line",
     data: {
