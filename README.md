@@ -4,7 +4,7 @@
 
 Trade Monitor is a web dashboard for a fictional finance technology company that trains AI day trading models. The company only sees profit and loss so it cannot tell why some models lose money. Trade Monitor logs every trade. It's a simulated trading bot made against real Bitcoin price moves from Coinbase and saves them in a Supabase database. Then it shows the results in charts, a trade log, and a recent trades carousel. It flags behavior patterns such as the bot jumping back into a trade within 10 minutes of a loss. The audience is the company's machine learning engineers and quantitative analysts.
 
-Live site: https://trade-monitor-alpha.vercel.app/monitor.html 
+Live site: https://trade-monitor-alpha.vercel.app
 
 ## Target browsers
 
